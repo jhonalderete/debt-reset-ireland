@@ -1,30 +1,328 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101827"><title>Debt Reset Ireland</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Debt Reset Ireland</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e4e9f1;--nav:#101827;--accent:#2563eb;--green:#0e9f6e;--red:#dc2626;--gold:#e49b18}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}header{background:var(--nav);color:white;padding:22px 18px 16px}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#cbd5e1;font-size:13px}.wrap{max-width:980px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;padding:10px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5}.tabs button{border:0;background:#e8edf5;color:#334155;border-radius:20px;padding:10px 15px;white-space:nowrap;font-weight:600}.tabs button.active{background:var(--nav);color:white}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(15,23,42,.03)}.metric small{color:var(--muted);font-weight:600}.metric strong{display:block;font-size:24px;margin-top:8px}.metric .sub{font-size:12px;color:var(--muted);margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:18px;margin:4px 0 14px}h3{font-size:15px;margin:0 0 12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d6deea;border-radius:10px;background:white;color:var(--ink);font:inherit}input[type=file]{padding:9px}button.primary{border:0;background:var(--accent);color:white;border-radius:10px;padding:12px 16px;font-weight:700;width:100%;margin-top:10px}button.secondary{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;font-weight:600;color:var(--ink)}button.danger{border:0;background:#fee2e2;color:#991b1b;border-radius:8px;padding:7px 10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.pill{font-size:11px;background:#eef2ff;color:#3730a3;border-radius:20px;padding:4px 8px}.bar{height:9px;background:#edf1f7;border-radius:20px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}.muted{color:var(--muted);font-size:13px}.notice{padding:12px;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:13px;line-height:1.45}.empty{text-align:center;padding:24px;color:var(--muted)}.rowline{display:flex;justify-content:space-between;align-items:center;gap:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}.listitem{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;gap:12px}.listitem:last-child{border-bottom:0}.listitem small{display:block;color:var(--muted);margin-top:3px}.amount{font-weight:700;white-space:nowrap}.categorylist{display:flex;flex-direction:column;gap:8px}.catrow{display:flex;justify-content:space-between;font-size:13px}.foot{font-size:11px;color:var(--muted);padding:10px;text-align:center}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding:20px}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr)}}@media(max-width:480px){.formgrid{grid-template-columns:1fr}.grid{gap:9px}.metric strong{font-size:20px}.card{padding:13px}}
-</style></head><body>
-<header><h1>Debt Reset Ireland</h1><p>Your personal money dashboard · private on this device</p></header><main class="wrap">
-<nav class="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="expenses">Expenses</button><button data-tab="import">Bank Import</button><button data-tab="debts">My Debts</button><button data-tab="budget">Budget & Plan</button><button data-tab="backup">Backup</button></nav>
-<section class="page active" id="dashboard"><div class="grid"><div class="card metric"><small>Income this month</small><strong id="dashIncome">€0</strong></div><div class="card metric"><small>Spending this month</small><strong id="dashSpend">€0</strong></div><div class="card metric"><small>Debt remaining</small><strong id="dashDebt">€0</strong></div><div class="card metric"><small>Left this month</small><strong id="dashLeft">€0</strong><div class="sub" id="dashLeftSub"></div></div></div><div class="card"><h3>Safe spending guide</h3><div id="allowance" class="muted">Add your monthly income and budget to calculate your guide.</div></div><div class="card"><h3>Spending by category</h3><div id="categories" class="categorylist"><div class="empty">No expenses recorded this month.</div></div></div><div class="card"><h3>Recent activity</h3><div id="recent"></div></div></section>
-<section class="page" id="expenses"><div class="card"><h2>Add daily expense or income</h2><form id="expenseForm"><div class="formgrid"><div><label>Date</label><input id="eDate" type="date" required></div><div><label>Amount (€)</label><input id="eAmount" type="number" step="0.01" min="0.01" required placeholder="0.00"></div><div><label>Type</label><select id="eType"><option value="expense">Expense</option><option value="income">Income</option><option value="debt">Debt payment</option></select></div><div><label>Category</label><select id="eCategory"><option>Food & groceries</option><option>Transport</option><option>Rent & bills</option><option>Shopping</option><option>Dining & takeaway</option><option>Health</option><option>Subscriptions</option><option>Travel</option><option>Family</option><option>Debt repayment</option><option>Salary</option><option>Side income</option><option>Other</option></select></div><div><label>Description</label><input id="eDesc" placeholder="e.g. Lidl, bus, coffee"></div><div><label>Account</label><select id="eAccount"><option>Revolut</option><option>AIB</option><option>Bank of Ireland</option><option>Cash</option><option>Other</option></select></div></div><button class="primary">Save entry</button></form></div><div class="card"><div class="rowline"><h2>Entries</h2><input id="expenseFilter" type="month" style="max-width:180px"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Account</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
-<section class="page" id="import"><div class="card"><h2>Import bank statement (CSV)</h2><p class="muted">Export a CSV from your bank and upload it here. Choose a column mapping if your file uses different headings. Imported entries are checked for duplicates.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div class="formgrid" style="margin-top:10px"><div><label>Date column</label><select id="mapDate"></select></div><div><label>Description column</label><select id="mapDesc"></select></div><div><label>Amount column</label><select id="mapAmount"></select></div><div><label>Debit column (optional)</label><select id="mapDebit"></select></div><div><label>Credit column (optional)</label><select id="mapCredit"></select></div><div><label>Account name</label><select id="importAccount"><option>Revolut</option><option>AIB</option><option>Bank of Ireland</option><option>Other</option></select></div></div><button class="primary" id="importBtn" disabled>Import transactions</button><div id="importResult" class="muted" style="margin-top:10px"></div></div><div class="notice">Tip: transfers between your own accounts can look like spending. Review and categorise them carefully to avoid double-counting. Avoid uploading statements containing unnecessary sensitive details.</div></section>
-<section class="page" id="debts"><div class="card"><h2>Add or update a debt</h2><form id="debtForm"><div class="formgrid"><div><label>Creditor</label><input id="dName" required placeholder="e.g. AIB credit card"></div><div><label>Balance (€)</label><input id="dBalance" type="number" step="0.01" min="0" required></div><div><label>APR (%) (optional)</label><input id="dApr" type="number" step="0.01" min="0"></div><div><label>Minimum payment (€)</label><input id="dMin" type="number" step="0.01" min="0"></div><div><label>Due date / notes</label><input id="dDue" placeholder="e.g. 15th of month"></div><div><label>Status</label><select id="dStatus"><option>Current</option><option>Arrears</option><option>Arrangement</option></select></div></div><button class="primary">Add debt</button></form></div><div class="card"><h2>Debt list</h2><div id="debtRows"></div></div></section>
-<section class="page" id="budget"><div class="card"><h2>Monthly budget setup</h2><form id="budgetForm"><div class="formgrid"><div><label>Monthly take-home income (€)</label><input id="bIncome" type="number" step="0.01" min="0"></div><div><label>Monthly essential costs (€)</label><input id="bEssentials" type="number" step="0.01" min="0" placeholder="Rent, bills, food"></div><div><label>Monthly planned debt payments (€)</label><input id="bDebtPay" type="number" step="0.01" min="0"></div><div><label>Monthly savings / buffer (€)</label><input id="bSavings" type="number" step="0.01" min="0"></div><div><label>Monthly discretionary budget (€)</label><input id="bFun" type="number" step="0.01" min="0"></div></div><button class="primary">Save budget</button></form></div><div class="card"><h2>Debt payoff methods</h2><div id="payoff"></div><p class="muted">Snowball: target the smallest balance first for momentum. Avalanche: target the highest APR first to reduce interest, while paying minimums on other debts. APRs and balances need to be accurate for estimates.</p></div></section>
-<section class="page" id="backup"><div class="card"><h2>Backup & privacy</h2><p>All data in this prototype is stored in this browser on this device. It is not automatically synced between devices.</p><div class="actions"><button class="secondary" id="exportData">Export backup JSON</button><button class="secondary" id="exportCsv">Export transactions CSV</button><button class="danger" id="clearData">Delete all app data</button></div><p class="muted" style="margin-top:14px">Back up regularly. If you clear browser data or change devices, your entries may be lost unless you have an exported backup.</p></div><div class="card"><h2>Restore backup</h2><input type="file" id="restoreFile" accept=".json,application/json"><button class="primary" id="restoreBtn">Restore JSON backup</button><div id="restoreMsg" class="muted"></div></div></section>
-<div class="foot">Prototype · No direct bank connection · Not financial advice</div></main>
+*{box-sizing:border-box}
+:root{--bg:#f3f5fa;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#3563e9;--border:#e1e7f0}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#111827;color:white;padding:28px 20px}
+header h1{margin:0;font-size:28px}
+header p{margin:8px 0 0;color:#cbd5e1}
+nav{display:flex;overflow:auto;gap:8px;padding:14px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{border:0;border-radius:30px;padding:13px 18px;font-size:15px;font-weight:600;background:#e8edf5;color:#334155;white-space:nowrap}
+nav button.active{background:#111827;color:white}
+main{padding:0 15px 40px;max-width:950px;margin:auto}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 3px 12px rgba(0,0,0,.03)}
+h2{font-size:23px;margin-top:0}
+h3{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{padding:20px;background:white;border:1px solid var(--border);border-radius:22px}
+.metric small{color:var(--muted);font-weight:600;font-size:14px}
+.metric strong{display:block;font-size:25px;margin-top:12px;word-break:break-word}
+label{display:block;color:var(--muted);font-weight:600;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d5deeb;border-radius:14px;background:white;color:var(--ink);font-size:16px}
+button.primary{background:var(--blue);color:white;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;width:100%;margin-top:14px}
+button.secondary{background:#e8edf5;color:var(--ink);border:0;border-radius:12px;padding:10px 14px}
+button.danger{background:#fee2e2;color:#991b1b;border:0;border-radius:10px;padding:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.muted{color:var(--muted)}
+.red{color:#dc2626}.green{color:#15803d}
+.bar{height:12px;background:#edf1f7;border-radius:10px;overflow:hidden;margin-top:10px}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:10px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Debt Reset Ireland</h1>
+<p>Your personal money dashboard · private on this device</p>
+</header>
+
+<nav>
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="expenses">Expenses</button>
+<button data-page="import">Bank Import</button>
+<button data-page="debts">My Debts</button>
+<button data-page="budget">Budget & Plan</button>
+<button data-page="backup">Backup</button>
+</nav>
+
+<main>
+
+<section class="page active" id="dashboard">
+<div class="grid">
+<div class="metric"><small>Income this month</small><strong id="income">€0.00</strong></div>
+<div class="metric"><small>Spending this month</small><strong id="spending">€0.00</strong></div>
+<div class="metric"><small>Debt remaining</small><strong id="debtTotal">€0.00</strong></div>
+<div class="metric"><small>Left this month</small><strong id="left">€0.00</strong></div>
+</div>
+<div class="card">
+<h2>Safe spending guide</h2>
+<p id="safeSpend" class="muted">Set your income, essentials, planned debt payments and savings in Budget & Plan.</p>
+<p class="muted">Estimate based on your budget settings and logged transactions.</p>
+</div>
+<div class="card">
+<h2>Spending by category</h2>
+<div id="categorySummary"></div>
+</div>
+<div class="card">
+<h2>Recent activity</h2>
+<div id="recent"></div>
+</div>
+</section>
+
+<section class="page" id="expenses">
+<div class="card">
+<h2>Add daily expense or income</h2>
+<form id="expenseForm">
+<div class="formgrid">
+<div>
+<label>Date</label><input id="date" type="date" required>
+</div>
+<div>
+<label>Amount (€)</label><input id="amount" type="number" step="0.01" min="0" required>
+</div>
+<div>
+<label>Type</label>
+<select id="type">
+<option>Expense</option><option>Income</option><option>Transfer</option><option>Debt payment</option>
+</select>
+</div>
+<div>
+<label>Category</label>
+<select id="category">
+<option>Food & groceries</option><option>Rent & bills</option><option>Transport</option><option>Shopping</option><option>Health</option><option>Entertainment</option><option>Debt repayment</option><option>Salary</option><option>Other</option>
+</select>
+</div>
+<div>
+<label>Description</label><input id="description" placeholder="e.g. Lidl, bus, coffee">
+</div>
+<div>
+<label>Account</label>
+<select id="account"><option>Revolut</option><option>AIB</option><option>Bank of Ireland</option><option>Cash</option><option>Other</option></select>
+</div>
+</div>
+<button class="primary">Save entry</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Entries</h2>
+<label>Month</label><input id="expenseMonth" type="month">
+<div id="entries"></div>
+</div>
+</section>
+
+<section class="page" id="import">
+<div class="card">
+<h2>Import bank CSV</h2>
+<p class="muted">Import downloaded CSV statements from your bank. No banking password required.</p>
+<label>Choose CSV file</label>
+<input id="csvFile" type="file" accept=".csv,text/csv">
+<p class="muted">Expected format: Date, Description, Amount, Category (optional), Account (optional), Type (optional).</p>
+<button class="primary" id="importBtn">Import CSV</button>
+<div id="importStatus"></div>
+</div>
+<div class="card">
+<h3>Before importing</h3>
+<ul>
+<li>Download your statement from your bank.</li>
+<li>Use CSV format if available.</li>
+<li>Review imported entries.</li>
+<li>Check for duplicates before importing again.</li>
+</ul>
+</div>
+</section>
+
+<section class="page" id="debts">
+<div class="card">
+<h2>Add a debt</h2>
+<form id="debtForm">
+<div class="formgrid">
+<div><label>Creditor</label><input id="creditor" placeholder="e.g. AIB, Revolut" required></div>
+<div><label>Outstanding balance (€)</label><input id="balance" type="number" step="0.01" min="0" required></div>
+<div><label>Interest rate APR (%)</label><input id="apr" type="number" step="0.01" min="0" value="0"></div>
+<div><label>Minimum monthly payment (€)</label><input id="minimum" type="number" step="0.01" min="0" value="0"></div>
+<div><label>Payment due day</label><input id="due" type="number" min="1" max="31"></div>
+<div><label>Notes</label><input id="debtNote" placeholder="Optional notes"></div>
+</div>
+<button class="primary">Save debt</button>
+</form>
+</div>
+<div class="card">
+<h2>Your debts</h2>
+<div id="debtList"></div>
+</div>
+<div class="card">
+<h2>Debt repayment strategy</h2>
+<p><strong>Snowball:</strong> pay extra towards your smallest balance first for motivational wins.</p>
+<p><strong>Avalanche:</strong> pay extra towards the highest interest rate first to potentially reduce interest costs.</p>
+<label>Strategy</label>
+<select id="strategy"><option>Snowball</option><option>Avalanche</option></select>
+<div id="strategyPlan"></div>
+</div>
+</section>
+
+<section class="page" id="budget">
+<div class="card">
+<h2>Budget & Plan</h2>
+<p class="muted">Set your expected monthly income and priorities.</p>
+<form id="budgetForm">
+<label>Monthly income (€)</label><input id="budgetIncome" type="number" step="0.01">
+<label>Essential living costs (€)</label><input id="essentials" type="number" step="0.01" placeholder="Rent, bills, food, etc.">
+<label>Planned monthly debt payments (€)</label><input id="plannedDebt" type="number" step="0.01">
+<label>Monthly savings goal (€)</label><input id="savings" type="number" step="0.01">
+<label>Target extra debt payment (€)</label><input id="extraDebt" type="number" step="0.01">
+<button class="primary">Save budget</button>
+</form>
+</div>
+<div class="card">
+<h2>Your plan</h2>
+<div id="budgetSummary"></div>
+</div>
+</section>
+
+<section class="page" id="backup">
+<div class="card">
+<h2>Backup & restore</h2>
+<p>Export your data to keep a personal backup. Your data is stored locally in this browser.</p>
+<button class="primary" id="exportBtn">Export my backup</button>
+<label>Restore backup</label>
+<input type="file" id="restoreFile" accept=".json">
+<button class="primary" id="restoreBtn">Restore backup</button>
+</div>
+<div class="card">
+<h2>Reset application</h2>
+<p class="red">This deletes all saved data from this browser.</p>
+<button class="secondary" id="resetBtn">Delete all my data</button>
+</div>
+</section>
+
+</main>
+<footer>Prototype · No direct bank connection · Not financial advice</footer>
+
 <script>
-const KEY='debtreset_v2';let data=load();let csvRows=null,headers=[];function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:[],debts:[],budget:{income:0,essentials:0,debtPay:0,savings:0,fun:0}}}catch(e){return {entries:[],debts:[],budget:{}}}}function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function eur(n){return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(Number(n||0))}function today(){return new Date().toISOString().slice(0,10)}function month(){return today().slice(0,7)}document.getElementById('eDate').value=today();document.getElementById('expenseFilter').value=month();
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')});
-document.getElementById('expenseForm').onsubmit=e=>{e.preventDefault();data.entries.push({id:crypto.randomUUID(),date:eDate.value,amount:Number(eAmount.value),type:eType.value,category:eCategory.value,description:eDesc.value||eCategory.value,account:eAccount.value});save();eDesc.value='';eAmount.value=''};
-document.getElementById('expenseFilter').onchange=renderEntries;function renderEntries(){let m=expenseFilter.value||month();let list=data.entries.filter(x=>x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));expenseRows.innerHTML=list.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td>${esc(x.account)}</td><td>${esc(x.type)}</td><td class="${x.type==='income'?'green':''}">${eur(x.amount)}</td><td><button class="danger" onclick="delEntry('${x.id}')">×</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No entries for this month.</td></tr>'}function delEntry(id){data.entries=data.entries.filter(x=>x.id!==id);save()}
-document.getElementById('debtForm').onsubmit=e=>{e.preventDefault();data.debts.push({id:crypto.randomUUID(),name:dName.value,balance:Number(dBalance.value),apr:Number(dApr.value||0),min:Number(dMin.value||0),due:dDue.value,status:dStatus.value});save();e.target.reset()};function deleteDebt(id){data.debts=data.debts.filter(x=>x.id!==id);save()}
-document.getElementById('budgetForm').onsubmit=e=>{e.preventDefault();data.budget={income:Number(bIncome.value||0),essentials:Number(bEssentials.value||0),debtPay:Number(bDebtPay.value||0),savings:Number(bSavings.value||0),fun:Number(bFun.value||0)};save()};function renderBudget(){let b=data.budget||{};bIncome.value=b.income||0;bEssentials.value=b.essentials||0;bDebtPay.value=b.debtPay||0;bSavings.value=b.savings||0;bFun.value=b.fun||0;let debts=[...data.debts].sort((a,b)=>a.balance-b.balance),av=[...data.debts].sort((a,b)=>b.apr-a.apr);payoff.innerHTML='<h3>Snowball order</h3>'+debtOrder(debts)+'<h3 style="margin-top:18px">Avalanche order</h3>'+debtOrder(av)}function debtOrder(arr){return arr.length?arr.map((d,i)=>`<div class="listitem"><div><strong>${i+1}. ${esc(d.name)}</strong><small>Balance ${eur(d.balance)} · APR ${d.apr||0}%</small></div></div>`).join(''):'<p class="muted">Add debts to see repayment order.</p>'}
-function renderDebts(){debtRows.innerHTML=data.debts.map(d=>`<div class="listitem"><div><strong>${esc(d.name)}</strong><small>${esc(d.status)}${d.due?' · Due: '+esc(d.due):''} · APR ${d.apr||0}% · Minimum ${eur(d.min)}</small></div><div style="text-align:right"><div class="amount">${eur(d.balance)}</div><button class="danger" onclick="deleteDebt('${d.id}')">Remove</button></div></div>`).join('')||'<div class="empty">No debts added yet.</div>'}
-function renderDash(){let m=month(),items=data.entries.filter(x=>x.date.startsWith(m));let inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),sp=items.filter(x=>x.type==='expense'||x.type==='debt').reduce((s,x)=>s+x.amount,0),deb=data.debts.reduce((s,x)=>s+x.balance,0);dashIncome.textContent=eur(inc||data.budget.income||0);dashSpend.textContent=eur(sp);dashDebt.textContent=eur(deb);let available=(data.budget.income||inc)-sp;dashLeft.textContent=eur(available);dashLeft.className=available<0?'red':'';dashLeftSub.textContent='Income minus logged spending';let daily=(data.budget.income-data.budget.essentials-data.budget.debtPay-data.budget.savings)/30;if(data.budget.income){allowance.innerHTML=`<strong>${eur(Math.max(0,daily))} per day</strong> estimated after essentials, planned debt payments and savings. <div class="muted" style="margin-top:6px">Based on your budget settings—not live bank balances.</div>`}else allowance.textContent='Set monthly income, essentials, planned debt payments and savings in Budget & Plan.';let cats={};items.filter(x=>x.type!=='income').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);let sorted=Object.entries(cats).sort((a,b)=>b[1]-a[1]);categories.innerHTML=sorted.length?sorted.map(([c,v])=>`<div><div class="catrow"><span>${esc(c)}</span><strong>${eur(v)}</strong></div><div class="bar"><i style="width:${sp?Math.min(100,v/sp*100):0}%"></i></div></div>`).join(''):'<div class="empty">No expenses recorded this month.</div>';let recent=data.entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);document.getElementById('recent').innerHTML=recent.map(x=>`<div class="listitem"><div>${esc(x.description)}<small>${esc(x.date)} · ${esc(x.account)}</small></div><div class="amount ${x.type==='income'?'green':''}">${x.type==='income'?'+':''}${eur(x.amount)}</div></div>`).join('')||'<div class="empty">Your activity will appear here.</div>'}
-function render(){renderDash();renderEntries();renderDebts();renderBudget()}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-// CSV handling
-csvFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;let text=await f.text();csvRows=parseCSV(text);headers=csvRows.shift()||[];populateMaps();importBtn.disabled=false;importResult.textContent=`${csvRows.length} rows detected. Check the column mapping before importing.`};function parseCSV(s){let rows=[],row=[],cell='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){cell+='"';i++}else q=!q}else if(c===','&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows}function populateMaps(){['mapDate','mapDesc','mapAmount','mapDebit','mapCredit'].forEach(id=>{let s=document.getElementById(id);s.innerHTML='<option value="">— not selected —</option>'+headers.map((h,i)=>`<option value="${i}">${esc(h)}</option>`).join('')});let find=(patterns)=>headers.findIndex(h=>patterns.some(p=>h.toLowerCase().includes(p)));mapDate.value=find(['date']);mapDesc.value=find(['description','details','reference']);mapAmount.value=find(['amount']);mapDebit.value=find(['debit']);mapCredit.value=find(['credit']);}importBtn.onclick=()=>{if(!csvRows)return;let di=Number(mapDate.value),de=Number(mapDesc.value),ai=Number(mapAmount.value),db=mapDebit.value,cr=mapCredit.value;let added=0,dupes=0;csvRows.forEach(r=>{let date=parseDate(r[di]),desc=r[de]||'Imported transaction';let amount=0,type='expense';if(ai>=0&&!isNaN(Number(String(r[ai]).replace(/[€,\s]/g,'').replace(',','.')))){amount=Number(String(r[ai]).replace(/[€,\s]/g,'').replace(',','.'));if(amount<0){amount=Math.abs(amount);type='expense'}else type='expense'}else{let debit=db!==''?Number(String(r[Number(db)]||0).replace(/[€,\s]/g,'').replace(',','.')):0,credit=cr!==''?Number(String(r[Number(cr)]||0).replace(/[€,\s]/g,'').replace(',','.')):0;if(credit){amount=credit;type='income'}else{amount=Math.abs(debit);type='expense'}}if(!date||!amount)return;let key=date+'|'+desc+'|'+amount+'|'+document.getElementById('importAccount').value;if(data.entries.some(x=>x.importKey===key)){dupes++;return}data.entries.push({id:crypto.randomUUID(),date,amount,type,category:type==='income'?'Other':'Imported',description:desc,account:importAccount.value,importKey:key});added++});save();importResult.textContent=`Imported ${added} transactions. Skipped ${dupes} duplicates.`};function parseDate(s){if(!s)return'';s=String(s).trim();let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){let y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}let d=new Date(s);return isNaN(d)?'':d.toISOString().slice(0,10)}
-exportData.onclick=()=>download('debt-reset-backup.json',JSON.stringify(data,null,2),'application/json');exportCsv.onclick=()=>{let lines=['Date,Description,Category,Account,Type,Amount',...data.entries.map(x=>[x.date,x.description,x.category,x.account,x.type,x.amount].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))];download('debt-reset-transactions.csv',lines.join('\n'),'text/csv')};function download(name,content,type){let blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}clearData.onclick=()=>{if(confirm('Delete all debts, expenses and budget data from this browser?')){data={entries:[],debts:[],budget:{income:0,essentials:0,debtPay:0,savings:0,fun:0}};save()}};restoreBtn.onclick=async()=>{let f=restoreFile.files[0];if(!f){restoreMsg.textContent='Choose a backup file first.';return}try{let x=JSON.parse(await f.text());if(!x.entries||!x.debts)throw Error();data=x;save();restoreMsg.textContent='Backup restored.'}catch(e){restoreMsg.textContent='This file does not look like a valid backup.'}};
+const KEY='debtreset_v3';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{transactions:[],debts:[],budget:{}}}catch(e){return{transactions:[],debts:[],budget:{}}}}
+let data=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function euro(n){return '€'+Number(n||0).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function month(){return new Date().toISOString().slice(0,7)}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+document.getElementById('expenseMonth').value=month();
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');
+});
+
+document.getElementById('expenseForm').onsubmit=e=>{
+e.preventDefault();
+data.transactions.push({id:Date.now(),date:date.value,amount:Number(amount.value),type:type.value,category:category.value,description:description.value||category.value,account:account.value});
+save();e.target.reset();date.value=new Date().toISOString().slice(0,10);
+};
+
+document.getElementById('expenseMonth').onchange=render;
+
+document.getElementById('debtForm').onsubmit=e=>{
+e.preventDefault();
+data.debts.push({id:Date.now(),creditor:creditor.value,balance:Number(balance.value),apr:Number(apr.value||0),minimum:Number(minimum.value||0),due:due.value,note:debtNote.value});
+save();e.target.reset();
+};
+
+document.getElementById('strategy').onchange=render;
+
+document.getElementById('budgetForm').onsubmit=e=>{
+e.preventDefault();
+data.budget={income:Number(budgetIncome.value||0),essentials:Number(essentials.value||0),plannedDebt:Number(plannedDebt.value||0),savings:Number(savings.value||0),extraDebt:Number(extraDebt.value||0)};
+save();
+};
+
+function deleteTransaction(id){if(confirm('Delete this entry?')){data.transactions=data.transactions.filter(x=>x.id!==id);save()}}
+function deleteDebt(id){if(confirm('Delete this debt?')){data.debts=data.debts.filter(x=>x.id!==id);save()}}
+
+function render(){
+let m=month();
+let selected=document.getElementById('expenseMonth').value||m;
+let tx=data.transactions.filter(t=>t.date&&t.date.startsWith(selected));
+let incomeTotal=tx.filter(t=>t.type==='Income').reduce((s,t)=>s+t.amount,0);
+let spending=tx.filter(t=>['Expense','Debt payment'].includes(t.type)).reduce((s,t)=>s+t.amount,0);
+let debtTotal=data.debts.reduce((s,d)=>s+d.balance,0);
+document.getElementById('income').textContent=euro(incomeTotal);
+document.getElementById('spending').textContent=euro(spending);
+document.getElementById('debtTotal').textContent=euro(debtTotal);
+document.getElementById('left').textContent=euro(incomeTotal-spending);
+
+let b=data.budget||{};
+let guide=(Number(b.income||incomeTotal)-Number(b.essentials||0)-Number(b.plannedDebt||0)-Number(b.savings||0)-Number(b.extraDebt||0))/30;
+document.getElementById('safeSpend').innerHTML=guide>0?'<strong>'+euro(guide)+' per day</strong> estimated after essentials, planned debt payments and savings.':'Set monthly income, essentials, planned debt payments and savings in Budget & Plan.';
+
+let cats={};
+tx.filter(t=>['Expense','Debt payment'].includes(t.type)).forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
+let max=Math.max(...Object.values(cats),1);
+document.getElementById('categorySummary').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>'<div class="row"><div>'+c+'</div><strong>'+euro(v)+'</strong></div><div class="bar"><span style="width:'+v/max*100+'%"></span></div>').join('')||'<p class="muted">No spending logged.</p>';
+
+document.getElementById('recent').innerHTML=data.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(t=>'<div class="row"><div>'+t.description+'<br><small class="muted">'+t.date+' · '+t.account+'</small></div><strong class="'+(t.type==='Income'?'green':'')+'">'+(t.type==='Income'?'+':'-')+euro(t.amount)+'</strong></div>').join('')||'<p class="muted">No activity yet.</p>';
+
+document.getElementById('entries').innerHTML=tx.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>'<div class="row"><div><strong>'+t.description+'</strong><br><small class="muted">'+t.date+' · '+t.category+' · '+t.account+'</small></div><div><strong>'+euro(t.amount)+'</strong><br><button class="danger" onclick="deleteTransaction('+t.id+')">Delete</button></div></div>').join('')||'<p class="muted">No entries for this month.</p>';
+
+document.getElementById('debtList').innerHTML=data.debts.map(d=>'<div class="row"><div><strong>'+d.creditor+'</strong><br><small class="muted">APR '+d.apr+'% · Minimum '+euro(d.minimum)+'</small></div><div><strong>'+euro(d.balance)+'</strong><br><button class="danger" onclick="deleteDebt('+d.id+')">Delete</button></div></div>').join('')||'<p class="muted">Add your debts here. You can list them one by one.</p>';
+
+let ordered=data.debts.slice().sort((a,b)=>document.getElementById('strategy').value==='Avalanche'?b.apr-a.apr:a.balance-b.balance);
+document.getElementById('strategyPlan').innerHTML=ordered.map((d,i)=>'<div class="row"><div><strong>'+(i+1)+'. '+d.creditor+'</strong><br><small class="muted">'+(document.getElementById('strategy').value==='Avalanche'?'Highest APR first':'Smallest balance first')+'</small></div><strong>'+euro(d.balance)+'</strong></div>').join('')||'<p class="muted">Add debts to generate your repayment order.</p>';
+
+document.getElementById('budgetSummary').innerHTML='<div class="row"><span>Income</span><strong>'+euro(b.income)+'</strong></div><div class="row"><span>Essentials</span><strong>'+euro(b.essentials)+'</strong></div><div class="row"><span>Debt payments</span><strong>'+euro(b.plannedDebt)+'</strong></div><div class="row"><span>Savings</span><strong>'+euro(b.savings)+'</strong></div><div class="row"><span>Extra debt target</span><strong>'+euro(b.extraDebt)+'</strong></div><div class="row"><span>Remaining planned</span><strong>'+euro((b.income||0)-(b.essentials||0)-(b.plannedDebt||0)-(b.savings||0)-(b.extraDebt||0))+'</strong></div>';
+
+budgetIncome.value=b.income||'';essentials.value=b.essentials||'';plannedDebt.value=b.plannedDebt||'';savings.value=b.savings||'';extraDebt.value=b.extraDebt||'';
+}
 render();
-</script></body></html>
+
+document.getElementById('importBtn').onclick=()=>{
+let file=document.getElementById('csvFile').files[0];
+if(!file){importStatus.textContent='Please choose a CSV file first.';return}
+let reader=new FileReader();
+reader.onload=()=>{
+let lines=reader.result.split(/\r?\n/).filter(x=>x.trim());
+let added=0;
+lines.slice(1).forEach(line=>{
+let cols=line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+if(cols.length<3)return;
+let dt=cols[0],desc=cols[1],amt=parseFloat(cols[2].replace(/[€,\s]/g,''));
+if(isNaN(amt))return;
+let exists=data.transactions.some(t=>t.date===dt&&t.description===desc&&t.amount===Math.abs(amt));
+if(exists)return;
+let typ=cols[5]|| (amt<0?'Expense':'Income');
+data.transactions.push({id:Date.now()+Math.random(),date:dt,description:desc,amount:Math.abs(amt),type:typ,category:cols[3]||'Other',account:cols[4]||'Imported'});
+added++;
+});
+save();importStatus.textContent=added+' entries imported. Please review them.';
+};
+reader.readAsText(file);
+};
+
+document.getElementById('exportBtn').onclick=()=>{
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='debt-reset-backup.json';a.click();
+};
+
+document.getElementById('restoreBtn').onclick=()=>{
+let file=restoreFile.files[0];if(!file){alert('Choose a backup file');return}
+let reader=new FileReader();reader.onload=()=>{try{data=JSON.parse(reader.result);save();alert('Backup restored')}catch(e){alert('Invalid backup file')}};reader.readAsText(file);
+};
+
+document.getElementById('resetBtn').onclick=()=>{
+if(confirm('Delete ALL your data from this browser?')){localStorage.removeItem(KEY);data=load();render()}
+};
+</script>
+</body>
+</html>
