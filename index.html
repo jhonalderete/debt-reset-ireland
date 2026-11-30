@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Debt Reset">
 <title>Debt Reset Ireland</title>
 <style>
 *{box-sizing:border-box} :root{--bg:#f3f5fa;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#3563e9;--border:#e1e7f0}
@@ -56,7 +61,7 @@ $('budgetForm').onsubmit=e=>{e.preventDefault();data.budget={income:Number($('bu
 function deleteTransaction(id){if(confirm('Delete this entry?')){data.transactions=data.transactions.filter(x=>x.id!==id);save()}}
 function deleteDebt(id){if(confirm('Delete this debt? Repayment records linked to it will also be removed.')){data.debts=data.debts.filter(x=>x.id!==id);data.payments=data.payments.filter(p=>p.debtId!==id);save()}}
 $('paymentForm').onsubmit=e=>{e.preventDefault();const debtId=Number($('paymentDebt').value);const debt=data.debts.find(d=>Number(d.id)===debtId);const amountPaid=Number($('paymentAmount').value);if(!debt){alert('Please select a debt.');return}if(amountPaid<=0){alert('Payment must be greater than zero.');return}if(amountPaid>Number(debt.balance)+0.005){alert('This payment is greater than the outstanding balance ('+euro(debt.balance)+'). Please enter a smaller amount.');return}debt.balance=Math.max(0,Number(debt.balance)-amountPaid);const paymentId=Date.now();const note=$('paymentNote').value;data.payments.push({id:paymentId,debtId:debtId,creditor:debt.creditor,date:$('paymentDate').value,amount:amountPaid,account:$('paymentAccount').value,note:note});data.transactions.push({id:paymentId+1,date:$('paymentDate').value,amount:amountPaid,type:'Debt payment',category:'Debt repayment',description:'Repayment · '+debt.creditor+(note?' · '+note:''),account:$('paymentAccount').value,linkedPaymentId:paymentId});save();e.target.reset();$('paymentDate').value=new Date().toISOString().slice(0,10);alert('Repayment recorded and debt balance updated.')};
-  function deletePayment(id){if(!confirm('Delete this repayment and reverse it on the debt balance?'))return;const p=data.payments.find(x=>Number(x.id)===Number(id));if(p){const d=data.debts.find(x=>Number(x.id)===Number(p.debtId));if(d)d.balance=Number(d.balance)+Number(p.amount);data.payments=data.payments.filter(x=>Number(x.id)!==Number(id));data.transactions=data.transactions.filter(t=>Number(t.linkedPaymentId)!==Number(id));save()}}
+function deletePayment(id){if(!confirm('Delete this repayment and reverse it on the debt balance?'))return;const p=data.payments.find(x=>Number(x.id)===Number(id));if(p){const d=data.debts.find(x=>Number(x.id)===Number(p.debtId));if(d)d.balance=Number(d.balance)+Number(p.amount);data.payments=data.payments.filter(x=>Number(x.id)!==Number(id));data.transactions=data.transactions.filter(t=>Number(t.linkedPaymentId)!==Number(id));save()}}
 
 $('billForm').onsubmit=e=>{e.preventDefault();data.bills.push({id:Date.now(),name:$('billName').value,amount:Number($('billAmount').value),due:$('billDue').value,frequency:$('billFrequency').value,paid:false});save();e.target.reset()};
 function deleteBill(id){if(confirm('Delete this bill?')){data.bills=data.bills.filter(x=>x.id!==id);save()}}
@@ -75,7 +80,8 @@ $('paymentDebt').innerHTML=data.debts.filter(d=>Number(d.balance)>0).map(d=>'<op
 $('paymentHistory').innerHTML=data.payments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(p=>'<div class="row"><div><strong>'+p.creditor+'</strong><br><small class="muted">'+p.date+' · '+p.account+(p.note?' · '+p.note:'')+'</small></div><div><strong class="green">-'+euro(p.amount)+'</strong><br><button class="danger" onclick="deletePayment('+p.id+')">Undo payment</button></div></div>').join('')||'<p class="muted">No repayments recorded through this form yet.</p>';
 let ordered=data.debts.slice().sort((a,b)=>$('strategy').value==='Avalanche'?b.apr-a.apr:a.balance-b.balance);$('strategyPlan').innerHTML=ordered.map((d,i)=>'<div class="row"><div><strong>'+(i+1)+'. '+d.creditor+'</strong><br><small class="muted">'+($('strategy').value==='Avalanche'?'Highest APR first':'Smallest balance first')+'</small></div><strong>'+euro(d.balance)+'</strong></div>').join('')||'<p class="muted">Add debts to generate your repayment order.</p>';
 $('budgetSummary').innerHTML='<div class="row"><span>Income</span><strong>'+euro(b.income)+'</strong></div><div class="row"><span>Essentials</span><strong>'+euro(b.essentials)+'</strong></div><div class="row"><span>Debt payments</span><strong>'+euro(b.plannedDebt)+'</strong></div><div class="row"><span>Savings</span><strong>'+euro(b.savings)+'</strong></div><div class="row"><span>Extra debt target</span><strong>'+euro(b.extraDebt)+'</strong></div><div class="row"><span>Remaining planned</span><strong>'+euro((b.income||0)-(b.essentials||0)-(b.plannedDebt||0)-(b.savings||0)-(b.extraDebt||0))+'</strong></div>';
-  $('billList').innerHTML=data.bills.slice().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).map(x=>'<div class="row"><div><strong>'+x.name+'</strong><br><small class="muted">'+x.due+' · '+x.frequency+'</small></div><div><strong>'+euro(x.amount)+'</strong><br><button class="secondary" onclick="markBill('+x.id+')">'+(x.paid?'Mark unpaid':'Mark paid')+'</button> <button class="danger" onclick="deleteBill('+x.id+')">Delete</button></div></div>').join('')||'<p class="muted">No bills added.</p>';
+
+$('billList').innerHTML=data.bills.slice().sort((a,b)=>(a.due||'').localeCompare(b.due||'')).map(x=>'<div class="row"><div><strong>'+x.name+'</strong><br><small class="muted">'+x.due+' · '+x.frequency+'</small></div><div><strong>'+euro(x.amount)+'</strong><br><button class="secondary" onclick="markBill('+x.id+')">'+(x.paid?'Mark unpaid':'Mark paid')+'</button> <button class="danger" onclick="deleteBill('+x.id+')">Delete</button></div></div>').join('')||'<p class="muted">No bills added.</p>';
 $('goalList').innerHTML=data.goals.map(g=>'<div class="row"><div><strong>'+g.name+'</strong><br><small class="muted">'+euro(g.saved)+' of '+euro(g.target)+'</small><div class="bar"><span style="width:'+Math.min(100,Math.max(0,g.saved/g.target*100))+'%"></span></div></div><button class="danger" onclick="deleteGoal('+g.id+')">Delete</button></div>').join('')||'<p class="muted">No savings goals yet.</p>';
 $('savingGoal').innerHTML=data.goals.map(g=>'<option value="'+g.id+'">'+g.name+'</option>').join('')||'<option value="">Add a goal first</option>';
 let monthlyMin=data.debts.reduce((a,d)=>a+Number(d.minimum||0),0),budgetLeft=Number(b.income||incomeTotal)-Number(b.essentials||0)-monthlyMin-Number(b.savings||0)-Number(b.extraDebt||0);$('realityCheck').innerHTML='<p><strong>Monthly income in budget:</strong> '+euro(b.income||incomeTotal)+'</p><p><strong>Essential costs:</strong> '+euro(b.essentials||0)+'</p><p><strong>Debt minimums:</strong> '+euro(monthlyMin)+'</p><p><strong>Savings plan:</strong> '+euro(b.savings||0)+'</p><p><strong>Estimated remaining:</strong> <span class="'+(budgetLeft<0?'red':'green')+'">'+euro(budgetLeft)+'</span></p>'+(budgetLeft<0?'<p class="red"><strong>Shortfall:</strong> Your current plan does not cover these allocations. Review essentials, due dates and possible creditor arrangements; do not assume all payments are affordable.</p>':'<p class="muted">This is a simple check using your budget figures. Add bills and income to refine your plan.</p>');
@@ -94,11 +100,13 @@ $('calculatePlan').onclick=()=>{
  const strategy=$('strategy').value;
  while(remaining.some(d=>d.balance>0.005)&&months<600){months++;let interest=0;
  remaining.forEach(d=>{let i=d.balance*(d.apr/100/12);d.balance+=i;interest+=i});interestTotal+=interest;
+ // Pay minimums first, then allocate remaining amount to selected priority debt.
  let available=monthly;
  remaining.forEach(d=>{if(d.balance<=0)return;let pay=Math.min(d.balance,d.min,available);d.balance-=pay;available-=pay});
  let ordered=remaining.filter(d=>d.balance>0.005).sort((a,b)=>strategy==='Avalanche'?(b.apr-a.apr||a.balance-b.balance):(a.balance-b.balance||b.apr-a.apr));
  for(let d of ordered){if(available<=0)break;let pay=Math.min(d.balance,available);d.balance-=pay;available-=pay}
  let leftover=available;
+ // Reallocate unused budget when debts are paid off, within the same month.
  if(leftover>0){for(let d of remaining.filter(d=>d.balance>0.005)){let pay=Math.min(d.balance,leftover);d.balance-=pay;leftover-=pay;if(leftover<=0)break}}
  monthlyRows.push({month:months,remaining:remaining.reduce((s,d)=>s+d.balance,0)});
  }
@@ -113,5 +121,6 @@ $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{typ
 $('restoreBtn').onclick=()=>{let file=$('restoreFile').files[0];if(!file){alert('Choose a backup file');return}let reader=new FileReader();reader.onload=()=>{try{let restored=JSON.parse(reader.result);if(!Array.isArray(restored.transactions)||!Array.isArray(restored.debts))throw new Error('Invalid');if(!Array.isArray(restored.payments))restored.payments=[];if(!Array.isArray(restored.bills))restored.bills=[];if(!Array.isArray(restored.goals))restored.goals=[];if(!Array.isArray(restored.savingMoves))restored.savingMoves=[];data=restored;save();alert('Backup restored')}catch(e){alert('Invalid backup file')}};reader.readAsText(file)};
 $('resetBtn').onclick=()=>{if(confirm('Delete ALL your data from this browser?')){localStorage.removeItem(KEY);data=load();render()}};
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));}</script>
 </body>
-</html>                
+</html>
